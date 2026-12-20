@@ -1,0 +1,143 @@
+# Voxel Block World
+
+> **An MVP browser-based voxel sandbox built with Three.js — and a respectful tribute to Minecraft.**
+
+Voxel Block World explores the smallest enjoyable core of a voxel game: enter a procedurally generated world, explore its terrain, place and break blocks, swim through its waters, and discover volcanoes and roaming robots.
+
+It runs on **Three.js + vanilla JavaScript**, requires no build step, and supports both desktop and mobile browsers.
+
+## Project Status: MVP
+
+This is an **MVP (Minimum Viable Product)**, not a feature-complete Minecraft clone. The current scope is intentionally focused on proving the essential experience:
+
+1. A playable first-person voxel world.
+2. Procedural terrain with meaningful places to explore.
+3. A functional place-and-break building loop.
+4. Basic player physics, swimming, health, and oxygen.
+5. A usable experience on both desktop and mobile.
+
+Advanced survival, crafting, progression, and multiplayer systems are outside the current MVP scope.
+
+## A Tribute to the Original
+
+This project is a tribute to **Minecraft** and the creativity, openness, and emergent play that made it such an influential game. Rather than attempting to recreate every feature, Voxel Block World reimagines the fundamental voxel-sandbox experience as a small, accessible browser experiment.
+
+This is an independent project and is **not affiliated with or endorsed by Mojang Studios or Microsoft**.
+
+## MVP Features
+
+- **Procedural world generation** — Simplex Noise and Fractal Brownian Motion create continuous terrain with hills, shorelines, and bodies of water.
+- **Core building loop** — Place and break blocks from a first-person perspective with target highlighting and a block hotbar.
+- **Volcanic landscapes** — Discover cone-shaped volcanoes, craters, lava pools, and obsidian details.
+- **Water exploration** — Transparent water, varied shorelines, underwater fog, swimming, buoyancy, oxygen consumption, and drowning damage.
+- **Robot entities** — Meet the lightweight ScoutBot and the slower HeavyBot, each with its own voxel model and AI behavior.
+- **Desktop and mobile controls** — Keyboard, mouse, pointer lock, virtual joystick, touch camera controls, and mobile action buttons.
+- **Offline single-file edition** — Play from one self-contained HTML file with Three.js and all game code embedded.
+
+## Controls
+
+### Desktop
+
+| Input | Action |
+| --- | --- |
+| `W` `A` `S` `D` | Move |
+| Mouse | Look around |
+| `Space` | Jump / swim upward |
+| `Shift` | Swim downward |
+| Left click | Place a block |
+| Right click | Break a block |
+| `1`–`6` / Mouse wheel | Select a block |
+| `=` / `Ctrl` + wheel up | Zoom in |
+| `-` / `Ctrl` + wheel down | Zoom out |
+| `0` | Reset field of view |
+| `Esc` | Pause |
+
+### Mobile
+
+| Input | Action |
+| --- | --- |
+| Left virtual joystick | Move |
+| Swipe on the right side | Look around |
+| Jump button | Jump / swim upward |
+| Place button | Place a block |
+| Break button | Break a block |
+| Bottom hotbar | Select a block |
+
+## Getting Started
+
+### Run the Development Version
+
+No npm install, bundler, or compilation is required. Start any static file server from the project root:
+
+```bash
+python3 -m http.server 5000
+```
+
+Then open:
+
+```text
+http://localhost:5000
+```
+
+The development version loads Three.js from a CDN, so an internet connection is required when it is first loaded.
+
+### Play Offline
+
+Open the following file in a modern browser:
+
+[`Volcano-Final-2.0/像素方块世界-火山版.html`](Volcano-Final-2.0/像素方块世界-火山版.html)
+
+The offline edition includes Three.js and the complete game in one HTML file. No server or internet connection is needed.
+
+## Tech Stack
+
+- **Rendering:** Three.js r160
+- **Language:** Vanilla JavaScript with ES Modules
+- **UI:** HTML and vanilla CSS
+- **Terrain:** Simplex Noise and Fractal Brownian Motion (FBM)
+- **Deployment:** Any static file server, or the standalone offline HTML file
+
+## Project Structure
+
+```text
+.
+├── index.html                       # Entry point, HUD, and touch interface
+├── styles/
+│   └── main.css                     # Game UI and responsive styles
+├── js/
+│   ├── noise.js                     # Simplex Noise and FBM terrain sampling
+│   ├── voxel.js                     # Blocks, textures, chunks, terrain, volcanoes, and water
+│   ├── animals.js                   # Robot models, entity lifecycle, and AI
+│   └── game.js                      # Player controls, physics, interaction, and game loop
+└── Volcano-Final-2.0/
+    └── 像素方块世界-火山版.html       # Standalone offline edition
+```
+
+## How the MVP Works
+
+### Chunked Voxel Rendering
+
+The world is divided into `16 × 48 × 16` chunks. Each chunk combines its visible block faces into a single `BufferGeometry`. Face culling, empty-chunk skipping, dirty flags, and incremental generation keep rendering costs manageable.
+
+### Dynamic World Loading
+
+Chunks are loaded and unloaded around the player. Render distance and fog hide the world boundary, while per-frame generation limits reduce large frame-time spikes.
+
+### Player and Water Physics
+
+The player uses AABB collision detection, gravity, jumping, and DDA raycasting for block selection. Entering water switches to swimming physics and enables oxygen consumption, drowning damage, and underwater fog.
+
+### Procedural Pixel Textures
+
+Block textures are drawn programmatically with Canvas into a 16 × 16 pixel atlas. `NearestFilter` preserves crisp pixel edges without requiring external texture assets.
+
+## Browser Requirements
+
+Use a recent version of Chrome, Edge, Firefox, or Safari with support for **WebGL 2, ES Modules, and Import Maps**. Mobile performance depends on the device and its browser's WebGL implementation.
+
+---
+
+### Suggested GitHub About Description
+
+> An MVP voxel sandbox built with Three.js as a tribute to Minecraft. Procedural terrain, block building, volcanoes, swimming, robot AI, and mobile controls — no build step required.
+(This game doesn't include all the operations available in Minecraft.)
